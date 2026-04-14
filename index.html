@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neural Net Training Visualization</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>Neural Net Training Visualization</h1>
+  <p class="subtitle">Draw a digit. Label it. Add it to the dataset. Train. Watch the network learn.</p>
+</header>
+
+<main>
+  <!-- LEFT: paint grid + controls -->
+  <section class="col col-left">
+    <h2>Input · 32×32</h2>
+    <canvas id="grid" width="320" height="320"></canvas>
+    <div class="hint">Click &amp; drag to paint. Shift-drag to erase.</div>
+
+    <div class="controls">
+      <button id="clear">Clear</button>
+      <button id="reset">Reset network</button>
+    </div>
+
+    <div class="label-section">
+      <div class="label-title">Label for this drawing:</div>
+      <div id="label-buttons" class="label-buttons"></div>
+      <button id="add-example" disabled>Add to dataset</button>
+    </div>
+
+    <div class="train-section">
+      <div class="train-row">
+        <button id="train-1">Train 1 step</button>
+        <button id="train-100">Train 100 steps</button>
+      </div>
+      <label class="lr-row">
+        Learning rate:
+        <input id="lr" type="range" min="0.01" max="1.0" step="0.01" value="0.2">
+        <span id="lr-value">0.20</span>
+      </label>
+    </div>
+
+    <div class="dataset-section">
+      <div class="dataset-header">
+        <span>Dataset (<span id="dataset-count">0</span>)</span>
+        <button id="clear-dataset" class="mini">clear</button>
+      </div>
+      <div id="dataset-thumbs" class="dataset-thumbs"></div>
+    </div>
+  </section>
+
+  <!-- MIDDLE: network visualization -->
+  <section class="col col-middle">
+    <h2>Network · 1024 → 16 → 10</h2>
+    <canvas id="network" width="620" height="560"></canvas>
+    <div class="legend">
+      <span><span class="swatch pos"></span>positive weight</span>
+      <span><span class="swatch neg"></span>negative weight</span>
+      <span>thickness ∝ |weight|</span>
+    </div>
+  </section>
+
+  <!-- RIGHT: outputs + loss -->
+  <section class="col col-right">
+    <h2>Output</h2>
+    <div id="prediction" class="prediction">
+      <div class="pred-label">Prediction</div>
+      <div id="pred-digit" class="pred-digit">–</div>
+      <div id="pred-conf" class="pred-conf">0%</div>
+    </div>
+    <div id="output-bars" class="output-bars"></div>
+
+    <h2>Loss</h2>
+    <canvas id="loss" width="280" height="100"></canvas>
+    <div class="loss-meta">
+      <span>step <span id="step-count">0</span></span>
+      <span>loss <span id="loss-value">–</span></span>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>
+    A 1024→16→10 net with ReLU + softmax, trained with plain SGD on examples you draw.
+    Each hidden neuron's 32×32 tile shows its input weights — watch features emerge as you train.
+  </p>
+</footer>
+
+<script src="nn.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
